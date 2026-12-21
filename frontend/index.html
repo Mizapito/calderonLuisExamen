@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gestión de Vuelos</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="header">
+    <h1> Administración de Vuelos</h1>
+    <button id="btn-nuevo" class="btn btn-primary">+ Nuevo Vuelo</button>
+  </header>
+
+  <main class="container">
+    <!-- datos -->
+    <section class="stats-grid" id="stats-panel">
+      <div class="stat-card"><span>Total</span><strong id="stat-total">0</strong></div>
+      <div class="stat-card"><span>Programados</span><strong id="stat-programados">0</strong></div>
+      <div class="stat-card"><span>En vuelo</span><strong id="stat-en-vuelo">0</strong></div>
+      <div class="stat-card"><span>Aterrizados</span><strong id="stat-aterrizados">0</strong></div>
+      <div class="stat-card"><span>Cancelados</span><strong id="stat-cancelados">0</strong></div>
+      <div class="stat-card"><span>Precio Prom.</span><strong id="stat-precio">$0.00</strong></div>
+    </section>
+
+    <!-- Mensajes -->
+    <div id="alert-box" class="alert hidden"></div>
+
+    <!-- Filtros -->
+    <section class="card">
+      <form id="filter-form" class="filters-grid">
+        <input type="text" id="f-origen" placeholder="Origen (ej. UIO)" maxlength="3" />
+        <input type="text" id="f-destino" placeholder="Destino (ej. GYE)" maxlength="3" />
+        <select id="f-estado">
+          <option value="">Todos los estados</option>
+          <option value="programado">Programado</option>
+          <option value="en_vuelo">En vuelo</option>
+          <option value="aterrizado">Aterrizado</option>
+          <option value="cancelado">Cancelado</option>
+        </select>
+        <input type="date" id="f-desde" title="Fecha salida desde" />
+        <input type="date" id="f-hasta" title="Fecha salida hasta" />
+        <div class="filter-actions">
+          <button type="submit" class="btn btn-primary">Filtrar</button>
+          <button type="button" id="btn-limpiar" class="btn btn-secondary">Limpiar</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- vuelos -->
+    <section class="card">
+      <div id="loader" class="loader hidden">Cargando vuelos...</div>
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>N° Vuelo</th>
+              <th>Aerolínea</th>
+              <th>Ruta</th>
+              <th>Salida</th>
+              <th>Llegada</th>
+              <th>Estado</th>
+              <th>Capacidad</th>
+              <th>Precio Base</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="vuelos-tbody"></tbody>
+        </table>
+      </div>
+      <div class="pagination">
+        <button id="btn-prev" class="btn btn-secondary">Anterior</button>
+        <span id="page-info">Página 1 de 1</span>
+        <button id="btn-next" class="btn btn-secondary">Siguiente</button>
+      </div>
+    </section>
+  </main>
+
+  <!--  Formulario -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-content">
+      <h2 id="modal-title">Registrar Vuelo</h2>
+      <form id="vuelo-form">
+        <input type="hidden" id="vuelo-id" />
+        <div class="form-grid">
+          <label>Número de vuelo (AA1234)*
+            <input type="text" id="numero_vuelo" required maxlength="6" placeholder="LA1001" />
+          </label>
+          <label>Aerolínea*
+            <input type="text" id="aerolinea" required maxlength="60" placeholder="LATAM Airlines" />
+          </label>
+          <label>Origen (IATA)*
+            <input type="text" id="origen" required maxlength="3" placeholder="UIO" />
+          </label>
+          <label>Destino (IATA)*
+            <input type="text" id="destino" required maxlength="3" placeholder="GYE" />
+          </label>
+          <label>Fecha y hora salida*
+            <input type="datetime-local" id="fecha_salida" required />
+          </label>
+          <label>Fecha y hora llegada*
+            <input type="datetime-local" id="fecha_llegada" required />
+          </label>
+          <label>Estado*
+            <select id="estado" required>
+              <option value="programado">Programado</option>
+              <option value="en_vuelo">En vuelo</option>
+              <option value="aterrizado">Aterrizado</option>
+              <option value="cancelado">Cancelado</option>
+            </select>
+          </label>
+          <label>Capacidad*
+            <input type="number" id="capacidad" required min="1" />
+          </label>
+          <label>Precio base*
+            <input type="number" id="precio_base" required min="0" step="0.01" />
+          </label>
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="btn-cancelar" class="btn btn-secondary">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
