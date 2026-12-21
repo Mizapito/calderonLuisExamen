@@ -73,14 +73,12 @@ https://hub.docker.com/repository/r/lacalderon7/calderonluis-frontend/general
 
 ```
 
-> **Cuidado:** `docker compose down -v` elimina el volumen y **borra todos los productos guardados**. Al volver a levantar el proyecto solo se cargan los 8 productos de ejemplo.
-
 Una vez iniciado, los servicios están disponibles en:
 
 | Servicio | Dirección |
 |---|---|
 | Aplicación web | http://localhost:8080 |
-| API | http://localhost:3000/api/productos |
+| API | http://localhost:3000/api/vuelos |
 | Estado de la API | http://localhost:3000/api/health |
 
 Para acceder desde otro dispositivo de la misma red, abre `http://TU_IP:8080` (obtén la IP con `ipconfig`). Si no abre, permite los puertos 8080 y 3000 en el firewall.
