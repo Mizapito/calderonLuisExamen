@@ -61,6 +61,16 @@ docker compose down
 # Ver el estado y los registros
 docker compose ps
 docker compose logs backend
+
+# Para decargar el docker compose
+docker compose pull
+
+# links de la imagen del bakend 
+https://hub.docker.com/repository/r/lacalderon7/calderonluis-backend/general
+# links de la imagen del frontend 
+https://hub.docker.com/repository/r/lacalderon7/calderonluis-frontend/general
+
+
 ```
 
 > **Cuidado:** `docker compose down -v` elimina el volumen y **borra todos los productos guardados**. Al volver a levantar el proyecto solo se cargan los 8 productos de ejemplo.
