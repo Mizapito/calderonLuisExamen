@@ -22,6 +22,7 @@ services:
 
   backend:
     build: ./backend
+    image: lacalderon7/calderonluis-backend:1.0
     restart: unless-stopped
     env_file: .env
     ports:
@@ -32,6 +33,7 @@ services:
 
   frontend:
     build: ./frontend
+    image: lacalderon7/calderonluis-frontend:1.0
     restart: unless-stopped
     ports:
       - "8080:80"
